@@ -410,14 +410,19 @@ The TLS support is one bullet like any other, with no nested list, naming each T
 **readme-010** (MUST): for CLIs and TUIs, Installation subsections appear in order: Pre-built binary, Cargo, Nix, Sources. Cargo gives two command lines: the crates.io release first (`cargo install --locked <name>`), the standard install, then `cargo install --locked --git <repository URL>` for a build of the latest `master`. Configuration describes the wizard behavior when one exists, then the canonical config paths and overrides, linking to config.sample.toml for the full field reference.
 
 ```markdown
-A configuration is loaded from the first valid path among:
+A TOML configuration is loaded from every existing path among the following, each one deep-merged on top of the ones before:
 
-- $XDG_CONFIG_HOME/<name>/config.toml
-- $HOME/.config/<name>/config.toml
-- $HOME/.<name>rc
+- `$XDG_CONFIG_HOME/<name>/config.toml`
+- `$HOME/.config/<name>/config.toml`
+- `$HOME/.<name>rc`
 
-Override the path with -c <PATH>. Repeat it to merge several files: the first one is the base and the next ones are deep-merged on top. The full field reference lives in [config.sample.toml](./config.sample.toml).
+Override the path with `-c <PATH>`, repeated to merge several files.
+
+> [!TIP]
+> See [config.sample.toml](./config.sample.toml) for a complete configuration of one example account with commented fields; rename the account and uncomment what you need.
 ```
+
+The configuration paths take backticks, an exception to markdown-003: they hold environment variables a user expands, not a file of the repository. A tool with provider recipes (readme-011) ends the tip with "or start from a provider below".
 
 **readme-011** (MUST): when the tool targets named providers whose setup discovery cannot fully automate, the Configuration section gains one subsection per provider, each listed (nested under Configuration) in the table of contents. The subsection carries that provider's ready-made configuration block (endpoints, scopes, and a public client where one exists) as a fenced toml snippet, plus the caveats that setup trips over. This is the one place a README carries configuration code: the recipes render on the repository page and stay in a single source of truth, while config.sample.toml keeps only the annotated field skeleton and points here for the per-provider blocks.
 
@@ -464,7 +469,7 @@ This project is licensed under either of:
 
 **readme-016** (MUST): the donation badges link where [.github/FUNDING.yml](./.github/FUNDING.yml) says they link, that file being the single source of truth for where the money goes. It is what GitHub renders in the repository sidebar, so a README pointing elsewhere contradicts the button next to it. An account that moves is changed there first, then propagated to every README in the same pass, since a stale badge is a dead link nobody reports.
 
-**readme-017** (MUST): a CLI README is a storefront, not a manual, and every section has a budget. Features follows readme-008. Installation and Configuration hold their templates (readme-010, readme-011) and one short paragraph of what the template cannot say. Usage is a few real command lines in one shell block, preceded by at most one paragraph, with no subsection: how a command behaves, its flags and their edge cases, its exit codes and its JSON output are explained once, in its `--help` (inline-006), never restated in the README. Conflicts, retention, migration notes, cargo-feature callouts and the like belong to `--help`, the sample configuration or the changelog. A repository may check its README against these budgets in a test (tests/docs.rs), which is what an audit of this rule runs.
+**readme-017** (MUST): a CLI README is a storefront, not a manual, and every section has a budget. Features follows readme-008. Installation and Configuration hold their templates (readme-010, readme-011) and one short paragraph of what the template cannot say. Usage, with no subsection, walks the first run in three or four numbered steps (`**Step 1**: <what it does>:` then one command line in its own shell block), then one sentence pointing at `-a` and `--help`, then one shell block of more use cases, each a `#` comment line followed by its command line, as neverest's README does: how a command behaves, its flags and their edge cases, its exit codes and its JSON output are explained once, in its `--help` (inline-006), never restated in the README. Conflicts, retention, migration notes, cargo-feature callouts and the like belong to `--help`, the sample configuration or the changelog. A repository may check its README against these budgets in a test (tests/docs.rs), which is what an audit of this rule runs.
 
 ## contributing
 
