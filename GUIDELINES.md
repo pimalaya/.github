@@ -82,7 +82,6 @@ env_logger = "0.11"
 [dependencies]
 log = { version = "0.4", default-features = false }
 pimalaya-stream = { version = "0.0.1", default-features = false, optional = true }
-thiserror = { version = "2", default-features = false }
 ```
 
 **cargo-002** (MUST): the description matches the README one-sentence description, with no trailing dot.
@@ -153,6 +152,10 @@ pub fn connect_tls(url: &Url) -> Result<StreamStd> {
 **crate-006** (MUST): a feature gate is written once, at the declaration of what it gates. A module declared behind a #[cfg(feature = "x")] never repeats that cfg on the items inside it, nor on that file's own imports, and a #[cfg] never sits on a block inside a function body when it belongs on the item. A second gate inside an already-gated file is noise at best and a bug at worst: it can compile the module to something empty for a caller that enabled exactly the right feature, and nothing reports it.
 
 **crate-007** (SHOULD): a function stays under 80 lines and a file under 1000 lines of non-test code. Past either, the function is cut into named steps and the file into modules by concern; a file kept above the limit names its reason in the change that keeps it. Tests sit in their own module and do not count, but a test module that outgrows its file moves to a sibling file.
+
+**crate-008** (MUST): errors are written by hand, with no derive crate (thiserror and the like): an enum or struct with its own `core::fmt::Display` and `core::error::Error` impls, and a `From` impl only where `?` needs it. The impls stay short, carry no proc-macro build cost, and keep the message and the source chain readable in one place. A crate still deriving its errors is migrating away from it.
+
+**crate-009** (MUST): an error's `Display` describes its own level only, never the message of the error it wraps. A wrapped error is returned by `source()` and nowhere else, so each message of the chain says one thing once: `SMTP command failed`, then `network request failed`, then `Connection refused`. Applications print the whole chain by walking `source()` (pimalaya-cli does), never `to_string()` of the top error alone. A variant holding only a cause opaque to the caller (a parser's message, a status text) may print it, since nothing returns it as a source.
 
 ## header
 
