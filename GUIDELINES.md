@@ -155,7 +155,7 @@ pub fn connect_tls(url: &Url) -> Result<StreamStd> {
 
 **crate-008** (MUST): errors are written by hand, with no derive crate (thiserror and the like): an enum or struct with its own `core::fmt::Display` and `core::error::Error` impls, and a `From` impl only where `?` needs it. The impls stay short, carry no proc-macro build cost, and keep the message and the source chain readable in one place. A crate still deriving its errors is migrating away from it.
 
-**crate-009** (MUST): an error's `Display` describes its own level only, never the message of the error it wraps. A wrapped error is returned by `source()` and nowhere else, so each message of the chain says one thing once: `SMTP command failed`, then `network request failed`, then `Connection refused`. Applications print the whole chain by walking `source()` (pimalaya-cli does), never `to_string()` of the top error alone. A variant holding only a cause opaque to the caller (a parser's message, a status text) may print it, since nothing returns it as a source.
+**crate-009** (MUST): an error's `Display` describes its own level only, never the message of the error it wraps. A wrapped error is returned by `source()` and nowhere else, so each message of the chain says one thing once: `SMTP command failed`, then `Network request failed`, then `Connection refused`. Applications print the whole chain by walking `source()` (pimalaya-cli does), never `to_string()` of the top error alone. A variant holding only a cause opaque to the caller (a parser's message, a status text) may print it, since nothing returns it as a source.
 
 ## header
 
