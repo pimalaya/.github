@@ -28,8 +28,19 @@ cd "$1" || exit 2
 files=$(find src tests examples -name '*.rs' -type f 2>/dev/null | sort)
 [ -n "$files" ] || exit 0
 
+# The `*Error` types each file implements `Error` for: only those count
+# as the file's own error, a wire resource named `*Error` does not.
 # shellcheck disable=SC2086
-awk '
+errors=$(grep -HoE 'impl(<[^>]*>)? +((core|std)::error::)?Error +for +[A-Za-z0-9_]+' $files |
+    sed -E 's/^([^:]+):.* for +([A-Za-z0-9_]+)$/\1:\2/' | tr '\n' ' ')
+
+# shellcheck disable=SC2086
+awk -v errors="$errors" '
+BEGIN {
+    n = split(errors, list, " ")
+    for (i = 1; i <= n; i++) errset[list[i]] = 1
+}
+
 function hit(line, rule, msg) {
     printf "%s:%d: %s: %s\n", FILENAME, line, rule, msg
     hits++
@@ -116,7 +127,7 @@ function impl_target(h,    s, p) {
 }
 
 function is_error_name(n) {
-    return n ~ /Error$/
+    return n ~ /Error$/ && ((FILENAME ":" n) in errset)
 }
 
 function new_file() {
