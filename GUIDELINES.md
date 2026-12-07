@@ -157,6 +157,8 @@ pub fn connect_tls(url: &Url) -> Result<StreamStd> {
 
 **crate-009** (MUST): an error's `Display` describes its own level only, never the message of the error it wraps. A wrapped error is returned by `source()` and nowhere else, so each message of the chain says one thing once: `SMTP command failed`, then `Network request failed`, then `Connection refused`. Applications print the whole chain by walking `source()` (pimalaya-cli does), never `to_string()` of the top error alone. A variant holding only a cause opaque to the caller (a parser's message, a status text) may print it, since nothing returns it as a source.
 
+**crate-010** (MUST): items in a file follow one order. Consts come first, right after the imports: public ones, then private ones. A file holding its own error (no sibling error module) continues with that error and its impls, then the rest. Every type is followed by its inherent `impl`, then by its trait impls, before the next item. Free helpers come after the types that use them, and `#[cfg(test)] mod tests` closes the file. A reader then finds the vocabulary, the failures and each type's API in the same place in every file.
+
 ## header
 
 **header-001** (MUST): the lib.rs header (libraries) or main.rs header (binaries) is the equivalent of the retired per-repo ARCHITECTURE.md. It is a concise document, structured by sections, avoiding dash lists, describing the whole architecture of the crate and linking to inner resources (modules, cairn/ files, examples).
