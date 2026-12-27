@@ -61,6 +61,7 @@ flowchart RL
     click Ortie href "https://github.com/pimalaya/ortie"
     click Tcard href "https://github.com/pimalaya/tcard"
     click Tcal href "https://github.com/pimalaya/tcal"
+    click calcard href "https://duckduckgo.com/?q=calcard+external"
 
     %% ── Links: libraries ──
     click io-email href "https://github.com/pimalaya/io-email"
