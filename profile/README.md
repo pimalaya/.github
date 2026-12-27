@@ -93,7 +93,7 @@ Applications also share a small framework that is not shown above: [pimalaya-cli
   - [parisni/dfzf](https://github.com/parisni/dfzf): dfzf integration
 - [Himalaya TUI](https://github.com/pimalaya/himalaya-tui), a TUI to manage emails
 - [Neverest CLI](https://github.com/pimalaya/neverest), a CLI to synchronize and backup emails
-- [Mirador CLI](https://github.com/pimalaya/mirador), a CLI to watch mailbox changes
+- [Carillon CLI](https://github.com/pimalaya/carillon), a CLI to watch mailbox changes
 - [MML CLI](https://github.com/pimalaya/mml), a CLI to convert MIME messages from/into Emacs MIME Meta Language
   - [pimalaya/mml-vim](https://github.com/pimalaya/mml-vim): Vim plugin
 - [m2m CLI](https://github.com/pimalaya/m2m), a CLI to convert between Maildir, Maildir++ and m2dir stores
